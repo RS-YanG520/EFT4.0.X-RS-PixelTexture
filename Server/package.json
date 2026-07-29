@@ -1,0 +1,9 @@
+{
+    "name": "RS-PixelTexture",
+    "author": "兔子奶糖",
+    "version": "1.0.0",
+    "sptVersion": "~4.0.0",
+    "license": "MIT",
+    "modGuid": "com.rs.pixeltexture",
+    "description": "像素贴图模组 — 将场景贴图降采样为低分辨率像素风格（类似Minecraft），保留UI贴图不受影响"
+}

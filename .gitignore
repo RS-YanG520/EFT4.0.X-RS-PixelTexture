@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# IDE
+.vs/
+.vscode/
+*.DotSettings.user
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary
+Inspector/
+Server-Minimal/
