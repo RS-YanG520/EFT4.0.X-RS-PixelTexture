@@ -14,9 +14,6 @@ obj/
 Thumbs.db
 .DS_Store
 
-# Distribution (built packages)
-dist/
-
 # Temporary
 Inspector/
 Server-Minimal/

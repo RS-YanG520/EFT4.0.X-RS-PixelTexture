@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS-PixelTexture — 像素贴图配置面板</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题 -->
+        <header class="panel-header">
+            <h1>🎮 RS-PixelTexture</h1>
+            <span class="version">v1.0.0</span>
+            <span class="status-indicator" id="statusIndicator" title="连接状态">🟡</span>
+        </header>
+
+        <!-- Tab 导航 -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="general">通用设置</button>
+            <button class="tab-btn" data-tab="advanced">高级参数</button>
+            <button class="tab-btn" data-tab="debug">Debug 日志</button>
+            <button class="tab-btn" data-tab="tools">工具</button>
+        </nav>
+
+        <!-- Tab: 通用设置 -->
+        <section class="tab-content active" id="tab-general">
+            <div class="card">
+                <h2>基本控制</h2>
+                <div class="form-group">
+                    <label class="switch-label">
+                        <span>启用贴图像素化</span>
+                        <input type="checkbox" id="enabled" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="switch-label">
+                        <span>Point Filter (No Filter)</span>
+                        <input type="checkbox" id="enablePointFilter" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>分辨率控制</h2>
+                <div class="form-group">
+                    <label class="switch-label">
+                        <span>使用绝对分辨率</span>
+                        <input type="checkbox" id="useAbsoluteResolution">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+                <div class="form-group" id="scaleGroup">
+                    <label for="resolutionScale">
+                        分辨率缩放比例: <strong id="scaleValue">0.25</strong>
+                    </label>
+                    <input type="range" id="resolutionScale" min="0.05" max="1.0" step="0.05" value="0.25">
+                </div>
+                <div class="form-row" id="absoluteGroup" style="display:none;">
+                    <div class="form-group">
+                        <label for="targetWidth">目标宽度 (px)</label>
+                        <input type="number" id="targetWidth" min="8" max="512" value="64">
+                    </div>
+                    <div class="form-group">
+                        <label for="targetHeight">目标高度 (px)</label>
+                        <input type="number" id="targetHeight" min="8" max="512" value="64">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>贴图类型处理</h2>
+                <div class="form-group">
+                    <label class="switch-label">
+                        <span>处理 Albedo (漫反射) 贴图</span>
+                        <input type="checkbox" id="processAlbedo" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                    <label class="switch-label">
+                        <span>处理 Normal (法线) 贴图</span>
+                        <input type="checkbox" id="processNormal">
+                        <span class="switch-slider"></span>
+                    </label>
+                    <label class="switch-label">
+                        <span>处理 Specular (高光) 贴图</span>
+                        <input type="checkbox" id="processSpecular">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <button class="btn btn-primary" id="btnSave">💾 保存配置</button>
+                <button class="btn btn-secondary" id="btnReset">🔄 重置默认</button>
+            </div>
+        </section>
+
+        <!-- Tab: 高级参数 -->
+        <section class="tab-content" id="tab-advanced">
+            <div class="card">
+                <h2>贴图尺寸限制</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="maxTextureSize">最大处理尺寸 (px)</label>
+                        <input type="number" id="maxTextureSize" min="64" max="8192" value="4096">
+                    </div>
+                    <div class="form-group">
+                        <label for="minTextureSize">最小处理尺寸 (px)</label>
+                        <input type="number" id="minTextureSize" min="4" max="256" value="16">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>排除关键词</h2>
+                <p class="help-text">贴图名称包含以下关键词的将被跳过（每行一个）</p>
+                <textarea id="excludeKeywords" rows="6" placeholder="每行一个关键词..."></textarea>
+            </div>
+
+            <div class="card-actions">
+                <button class="btn btn-primary" id="btnSaveAdvanced">💾 保存高级设置</button>
+            </div>
+        </section>
+
+        <!-- Tab: Debug 日志 -->
+        <section class="tab-content" id="tab-debug">
+            <div class="card">
+                <h2>Debug 配置</h2>
+                <div class="form-group">
+                    <label class="switch-label">
+                        <span>启用 Debug</span>
+                        <input type="checkbox" id="debugEnabled" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                    <label class="switch-label">
+                        <span>记录每个处理的贴图</span>
+                        <input type="checkbox" id="logProcessedTextures">
+                        <span class="switch-slider"></span>
+                    </label>
+                    <label class="switch-label">
+                        <span>记录跳过的贴图</span>
+                        <input type="checkbox" id="logSkippedTextures">
+                        <span class="switch-slider"></span>
+                    </label>
+                    <label class="switch-label">
+                        <span>记录性能统计</span>
+                        <input type="checkbox" id="logPerformanceStats" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>实时日志</h2>
+                <div class="log-toolbar">
+                    <select id="logLevelFilter">
+                        <option value="">全部级别</option>
+                        <option value="Debug">Debug</option>
+                        <option value="Info">Info</option>
+                        <option value="Warn">Warn</option>
+                        <option value="Error">Error</option>
+                    </select>
+                    <button class="btn btn-small" id="btnRefreshLogs">🔄 刷新</button>
+                    <button class="btn btn-small btn-danger" id="btnClearLogs">🗑️ 清空</button>
+                </div>
+                <div class="log-container" id="logContainer">
+                    <div class="log-empty">点击"刷新"加载日志...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: 工具 -->
+        <section class="tab-content" id="tab-tools">
+            <div class="card">
+                <h2>配置导入/导出</h2>
+                <div class="form-group">
+                    <button class="btn btn-secondary" id="btnExport">📤 导出配置 JSON</button>
+                </div>
+                <div class="form-group">
+                    <label for="importJson">粘贴配置 JSON 导入：</label>
+                    <textarea id="importJson" rows="8" placeholder='粘贴导出的 JSON 配置...'></textarea>
+                    <button class="btn btn-primary" id="btnImport" style="margin-top:8px;">📥 导入配置</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>系统信息</h2>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-item">
+                        <span class="stat-label">模组状态</span>
+                        <span class="stat-value" id="statStatus">加载中...</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">配置版本</span>
+                        <span class="stat-value" id="statVersion">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">配置 Hash</span>
+                        <span class="stat-value" id="statHash">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Debug 日志数</span>
+                        <span class="stat-value" id="statLogCount">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <button class="btn btn-secondary" id="btnRefreshStats">🔄 刷新状态</button>
+            </div>
+        </section>
+
+        <!-- 底部通知 -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/panel.js"></script>
+</body>
+</html>
